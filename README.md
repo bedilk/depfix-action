@@ -24,27 +24,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bedilk/depfix-action@v0.3.0
-        with:
-          api-key: ${{ secrets.GOOGLE_API_KEY }}
+      - uses: bedilk/depfix-action@v0.3.1
 ```
 
-Two things to set up once:
+One setting to enable once: **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
-1. Add a `GOOGLE_API_KEY` repository secret (a Google AI Studio key for Gemini).
-2. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
-
-No GitHub App is needed: the Action uses the workflow's own token.
+No API key, secret or GitHub App is needed. Claude calls go through depfix's hosted LLM service, which authenticates each run by its workflow token; usage is capped per repository per day.
 
 ## Inputs
 
 | Input | Default | Purpose |
 |---|---|---|
-| `api-key` | — | LLM API key (`GOOGLE_API_KEY`). |
 | `provider` | detect | Comma-separated provider ids, e.g. `openai,stripe`. Empty detects them from your manifests. |
 | `dry-run` | `false` | `true` scans and plans without opening PRs. |
 | `mode` | `ci` | `ci` runs everything; `scan`, `plan` and `apply` run one stage. |
-| `llm-provider` | `gemini` | `gemini`, `bedrock` or `ollama`. |
+| `llm-service-url` | depfix hosted service | LLM service the run sends Claude requests to. |
 | `github-token` | workflow token | Token used to read the repo and open PRs. |
 | `python-version` | `3.11` | Python used to run depfix. |
 
