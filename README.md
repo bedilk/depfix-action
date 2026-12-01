@@ -24,12 +24,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bedilk/depfix-action@v0.3.1
+      - uses: bedilk/depfix-action@v0.3.2
 ```
 
 One setting to enable once: **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
 No API key, secret or GitHub App is needed. Claude calls go through depfix's hosted LLM service, which authenticates each run by its workflow token; usage is capped per repository per day.
+
+## What it does
+
+- Opens one pull request per dependency (npm, PyPI, RubyGems), keeping your version-range style. Majors and code changes open as drafts.
+- Updates that PR when a newer release comes out, rebases it when it conflicts, and closes it when it is no longer needed.
+- Comment `@depfix rebase`, `@depfix recreate`, `@depfix ignore this version`, `@depfix ignore this major version`, `@depfix ignore this dependency` or `@depfix ignore this provider` on a depfix PR. Commands run on the next run; to run them immediately, also trigger the workflow on `issue_comment` (see the [depfix README](https://github.com/bedilk/depfix-agents#keeping-pull-requests-current)).
 
 ## Inputs
 
