@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bedilk/depfix-action@v0.3.2
+      - uses: bedilk/depfix-action@v0.3.3
 ```
 
 One setting to enable once: **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
