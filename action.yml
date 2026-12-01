@@ -1,5 +1,5 @@
-name: 'depfix — Dependabot for APIs'
-description: 'Detects breaking API/SDK changes, locates every affected call-site, generates LLM-written fixes, runs your tests, and opens a PR.'
+name: 'depfix'
+description: 'Dependabot for APIs: one PR per SDK update, with code fixes for breaking changes. No API key needed.'
 author: 'Bedil Karimov & Tohir Saidzoda'
 
 branding:
